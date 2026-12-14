@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="stayzaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7E36"/>
+      <stop offset="50%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Box for favicon visibility -->
+  <rect width="100" height="100" rx="24" fill="#0B132B"/>
+  
+  <!-- House Outer Outline with Gradient -->
+  <path d="M 50 18 L 80 40 L 80 72 C 80 77 76 81 71 81 L 29 81 C 24 81 20 77 20 72 L 20 40 Z" 
+        stroke="url(#stayzaGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <!-- Location Pin Loop inside House -->
+  <path d="M 50 34 C 43 34 37 40 37 48 C 37 58 50 69 50 69 C 50 69 63 58 63 48 C 63 40 57 34 50 34 Z" 
+        stroke="url(#stayzaGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <!-- Pin Center Dot -->
+  <circle cx="50" cy="47" r="4.5" fill="url(#stayzaGrad)"/>
+</svg>

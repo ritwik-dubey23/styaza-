@@ -1,0 +1,140 @@
+<style>
+    /* BODY spacing so content starts below navbar */
+    
+    body {
+        padding-top: 80px;
+        /* adjust according to navbar height */
+    }
+    /* NAVBAR */
+    
+    .navbar {
+        background: white !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+    /* NAV LINKS */
+    
+    .navbar-nav .nav-link {
+        margin-left: 15px;
+        font-weight: 500;
+        color: black;
+    }
+    
+    .navbar-nav .nav-link:hover {
+        color: #ff385c;
+    }
+    /* SEARCH BAR */
+    
+    .search-form {
+        max-width: 600px;
+        width: 100%;
+    }
+    
+    .search-form .form-control {
+        border-radius: 50px 0 0 50px;
+        padding: 0.5rem 1.5rem;
+        border: 1px solid #ddd;
+    }
+    
+    .search-form .btn {
+        border-radius: 0 50px 50px 0;
+        background: #ff385c;
+        border: none;
+        color: white;
+        padding: 0.5rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .search-form .btn:hover {
+        opacity: 0.9;
+        transition: 0.3s;
+    }
+    /* COLLAPSE MENU BACKGROUND */
+    
+    .navbar-collapse {
+        background: white;
+        padding: 15px 10px;
+    }
+    /* MOBILE RESPONSIVE */
+    
+    @media(max-width: 768px) {
+        .search-form {
+            margin: 10px 0;
+        }
+        .navbar-collapse {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-nav {
+            flex-direction: column;
+            text-align: center;
+        }
+        .navbar-nav .nav-link {
+            margin: 10px 0;
+        }
+    }
+</style>
+
+<nav class="navbar navbar-expand-md sticky-top">
+    <div class="container-fluid">
+        <!-- LOGO -->
+        <a class="navbar-brand" href="/listings">
+            <i class="fa-brands fa-airbnb fa-2x text-danger"></i>
+        </a>
+
+        <!-- TOGGLE BUTTON -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- COLLAPSE CONTENT -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <!-- LEFT NAV -->
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/listings">Explore</a>
+                </li>
+            </ul>
+
+            <!-- CENTER SEARCH -->
+            <form class="d-flex mx-auto search-form" role="search" method="GET" action="/listings">
+                <input class="form-control" type="search" placeholder="Search destinations, cities or listings" name="search" value="<%= req.query.search || '' %>" required>
+                <button class="btn" type="submit">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>Search
+                </button>
+            </form>
+
+            <!-- RIGHT NAV -->
+            <ul class="navbar-nav ms-auto">
+                <!-- <li class="nav-item">
+                    <button class="btn nav-link" id="darkModeToggle" style="border: none; background: none; cursor: pointer; padding: 0.5rem 1rem;">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li> -->
+                <li class="nav-item">
+                    <a class="nav-link" href="/listings/new">Airbnb your home</a>
+                </li>
+
+                <% if(!currUser){ %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signup"><b>Sign Up</b> 📲</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><b>Log-in</b> 🔓</a>
+                    </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/bookings"><b>My Bookings</b> 📖</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/host/dashboard"><b>Host Dashboard</b> 📊</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout"><b>Log-Out</b> 🔒</a>
+                        </li>
+                        <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>

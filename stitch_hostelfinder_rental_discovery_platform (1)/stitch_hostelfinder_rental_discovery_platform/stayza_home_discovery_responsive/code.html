@@ -1,0 +1,687 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="website" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#0f172a",
+        "primary-container": "#1e293b",
+        "secondary": "#006a61",
+        "secondary-container": "#e0f2f1",
+        "on-secondary-container": "#004d40",
+        "surface": "#f8fafc",
+        "surface-container": "#f1f5f9",
+        "surface-container-low": "#f8fafc",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-high": "#e2e8f0",
+        "on-surface": "#0f172a",
+        "on-surface-variant": "#475569",
+        "outline": "#94a3b8",
+        "outline-variant": "#cbd5e1",
+        "tertiary-fixed": "#ffedd5",
+        "on-tertiary-fixed": "#9a3412",
+        "error": "#dc2626"
+      },
+      fontFamily: {
+        "headline-xl": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "price-display": ["Plus Jakarta Sans", "sans-serif"],
+        "body-lg": ["Inter", "sans-serif"],
+        "body-md": ["Inter", "sans-serif"],
+        "body-sm": ["Inter", "sans-serif"],
+        "caption": ["Inter", "sans-serif"]
+      }
+    }
+  }
+};</script><style>
+  @layer base {
+    body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-secondary/15 overflow-x-hidden"><header class="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-outline-variant/40"><div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[4rem] sm:h-18 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 relative"><div class="flex items-center flex-shrink-0"><a aria-label="Stayza Homepage" class="flex items-center group" href="#"><img alt="Stayza" class="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDccI_0UXmDqsCYtaRxWw0SbLGOq4QpTdr-i5nzlTHbYwvNrO2C2z4vVI9EmwRtdxsOrdvEH15x91-RsuJVx6ONZ3hOcowW6y-Z1y-7_zGG5POzDxqd1JsYhWW6_tyycuNcJbyKjsOB2SteABskws2RgxdTDkPyLRq4VM0xGvLdA5faiqiWCVXchOpJNC7ek6khK1jiy3O-1cA9_ob8emU__wWfTJTawJPcQ_tKdL5YE5GSmREV9aNN"></a></div><div class="flex-1 max-w-xl mx-1 sm:mx-4 flex items-center min-w-0"><button aria-label="Quick search listings" class="w-full flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full border border-outline-variant/60 bg-surface hover:bg-surface-container/60 hover:border-secondary transition-all text-xs text-on-surface-variant shadow-xs text-left cursor-pointer group min-h-[44px]" onclick="openSearchModal()" type="button"><span class="material-symbols-outlined text-[18px] sm:text-[20px] text-secondary flex-shrink-0 group-hover:scale-110 transition-transform">search</span><span class="font-medium text-slate-500 truncate text-[11px] sm:text-sm">Search Koramangala, HSR, Hostels...</span><span class="ml-auto hidden md:inline-flex items-center text-[10px] bg-white border border-outline-variant/50 px-1.5 py-0.5 rounded font-semibold text-outline flex-shrink-0">⌘K</span></button></div><div class="flex items-center gap-1 sm:gap-2 flex-shrink-0"><button aria-label="Toggle Dark Mode" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant/50" id="dark-mode-toggle" onclick="document.documentElement.classList.toggle('dark')" title="Toggle Dark Mode" type="button"><span class="material-symbols-outlined text-[20px] sm:text-[22px]">dark_mode</span></button><div class="relative" id="notification-wrapper"><button aria-expanded="false" aria-haspopup="true" aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors relative border border-transparent hover:border-outline-variant/50" id="notification-btn" type="button"><span class="material-symbols-outlined text-[20px] sm:text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-error ring-2 ring-white" id="notif-badge"></span></button><div class="hidden absolute right-0 mt-2 w-80 max-w-[calc(100vw-1.5rem)] sm:w-96 bg-white rounded-2xl shadow-2xl border border-outline-variant/60 py-3 z-50 animate-in fade-in slide-in-from-top-2" id="notification-menu"><div class="px-4 pb-2.5 border-b border-surface-container flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-headline-sm text-sm font-bold text-on-surface">Notifications</span><span class="px-1.5 py-0.5 text-[11px] font-semibold bg-secondary-container text-secondary rounded-full">4 New</span></div><button class="text-xs font-medium text-secondary hover:underline" id="mark-all-read" type="button">Mark all read</button></div><div class="max-h-80 overflow-y-auto divide-y divide-surface-container/60"><div class="p-3.5 hover:bg-surface flex items-start gap-3 transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center flex-shrink-0 mt-0.5"><span class="material-symbols-outlined text-[16px]">verified</span></div><div class="flex-1 min-w-0"><p class="text-xs font-semibold text-on-surface">Booking Confirmed</p><p class="text-[12px] text-on-surface-variant line-clamp-1">Room 204 at Aura Co-Living token verified.</p><span class="text-[10px] text-outline mt-1 block">15 mins ago</span></div></div><div class="p-3.5 hover:bg-surface flex items-start gap-3 transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="material-symbols-outlined text-[16px]">chat</span></div><div class="flex-1 min-w-0"><p class="text-xs font-semibold text-on-surface">Owner Message: Rajesh M.</p><p class="text-[12px] text-on-surface-variant line-clamp-1">"Hi Rohan, digital lease agreement is ready for signature."</p><span class="text-[10px] text-outline mt-1 block">1 hour ago</span></div></div><div class="p-3.5 hover:bg-surface flex items-start gap-3 transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="material-symbols-outlined text-[16px]">info</span></div><div class="flex-1 min-w-0"><p class="text-xs font-semibold text-on-surface">Inquiry Status Updated</p><p class="text-[12px] text-on-surface-variant line-clamp-1">Stanza Boston House visit approved for Saturday 11 AM.</p><span class="text-[10px] text-outline mt-1 block">3 hours ago</span></div></div><div class="p-3.5 hover:bg-surface flex items-start gap-3 transition-colors cursor-pointer"><div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0 mt-0.5"><span class="material-symbols-outlined text-[16px]">trending_down</span></div><div class="flex-1 min-w-0"><p class="text-xs font-semibold text-on-surface">Property Alert: Koramangala 1BHK</p><p class="text-[12px] text-on-surface-variant line-clamp-1">Price reduced by ₹1,500/mo for immediate move-in.</p><span class="text-[10px] text-outline mt-1 block">Yesterday</span></div></div></div><div class="pt-2 px-3 border-t border-surface-container text-center"><a class="text-xs font-semibold text-secondary hover:underline" href="#">View all alerts</a></div></div></div><div class="relative" id="profile-wrapper"><button aria-expanded="false" aria-haspopup="true" class="min-h-[44px] flex items-center gap-1.5 sm:gap-2 p-1 pl-1 sm:pl-1.5 pr-1.5 sm:pr-2.5 rounded-full hover:bg-surface-container transition-colors border border-outline-variant/50" id="profile-btn" type="button"><div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden ring-1 ring-secondary/40 flex-shrink-0"><img alt="Rohan Sharma" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyDi_ymh25YbL6AhHS72aPZXOzIqkmuO18sh1FGnDXB_hQga9gI6u57FvTK4rcYH5v1FukZ_d0Qp7rzJxA7vWiLL0HQAt7Aa1Eh6QcAVwpFMkHkxjMQ51IpZYAHLh95LkCOdg8vUdIly9_whY9nGhpXCMUH6h7M2vgvuTyN2P7qG_61DGPEW-aPnOCY8SvTB_YkrLXvzSeOras7hPZOv4WiSai3b0OC9Mc4XGH3_c"></div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-bold text-on-surface leading-tight">Rohan Sharma</span><span class="text-[10px] text-secondary font-semibold">Student / Tenant</span></div><span class="material-symbols-outlined text-[16px] sm:text-[18px] text-on-surface-variant">expand_more</span></button><div class="absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-2xl border border-outline-variant/60 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 hidden" id="profile-menu"><div class="px-4 py-2 border-b border-surface-container"><p class="text-xs font-bold text-on-surface">Rohan Sharma</p><p class="text-[11px] text-on-surface-variant truncate">rohan.sharma@campus.edu</p><span class="mt-1 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container text-secondary"><span class="material-symbols-outlined text-[12px]">verified_user</span> Tenant Account</span></div><div class="py-1 text-xs"><a class="flex items-center justify-between px-4 py-2.5 hover:bg-surface text-on-surface font-medium transition-colors" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-outline">person</span> Profile</span></a><a class="flex items-center justify-between px-4 py-2.5 hover:bg-surface text-on-surface font-medium transition-colors" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-secondary">bookmark_added</span> My Bookings</span><span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-surface-container text-secondary">2</span></a><a class="flex items-center justify-between px-4 py-2.5 hover:bg-surface text-on-surface font-medium transition-colors" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-error">favorite</span> Saved Properties</span><span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-surface-container text-on-surface-variant">4</span></a><a class="flex items-center justify-between px-4 py-2.5 hover:bg-surface text-on-surface font-medium transition-colors" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-outline">forum</span> My Inquiries</span></a><a class="flex items-center justify-between px-4 py-2.5 hover:bg-surface text-on-surface font-medium transition-colors" href="#"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-outline">settings</span> Account Settings</span></a></div><div class="pt-1 border-t border-surface-container"><button class="w-full flex items-center gap-2 px-4 py-2 text-xs font-medium text-error hover:bg-red-50 transition-colors text-left" type="button"><span class="material-symbols-outlined text-[18px]">logout</span> Logout</button></div></div></div></div></div></header><div aria-label="Search Stays Modal" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md hidden transition-all duration-300" id="search-modal" role="dialog"><div class="min-h-full sm:min-h-0 sm:max-w-2xl sm:mx-auto sm:mt-14 bg-white sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col"><div class="p-4 sm:p-5 border-b border-surface-container flex items-center gap-3 bg-white"><span class="material-symbols-outlined text-secondary text-[24px]">search</span><div class="flex-1 min-w-0"><input autocomplete="off" class="w-full text-sm sm:text-base font-semibold text-on-surface placeholder:text-outline bg-transparent border-0 p-0 focus:ring-0 focus:outline-none" id="modal-search-input" onkeyup="if(event.key==='Enter') executeModalSearch(this.value)" placeholder="Search Koramangala, HSR, Hostels..." type="text"></div><button aria-label="Clear search input" class="text-outline hover:text-on-surface p-1 rounded-full" onclick="document.getElementById('modal-search-input').value='';document.getElementById('modal-search-input').focus();" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button><button class="text-xs font-bold px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" onclick="closeSearchModal()" type="button">Cancel</button></div><div class="p-4 sm:p-6 space-y-6 overflow-y-auto max-h-[calc(100vh-80px)] sm:max-h-[70vh]"><div><div class="flex items-center justify-between mb-3"><span class="text-[11px] font-bold text-outline uppercase tracking-wider">Recent &amp; Trending Searches</span><button class="text-[11px] font-semibold text-secondary hover:underline" onclick="this.parentElement.nextElementSibling.innerHTML='&lt;span class=\'text-xs text-outline italic\'&gt;Recent searches cleared&lt;/span&gt;'" type="button">Clear</button></div><div class="flex flex-wrap gap-2"><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container hover:text-secondary text-xs font-medium text-on-surface transition-colors" onclick="selectQuickSearch('Koramangala')" type="button"><span class="material-symbols-outlined text-[15px] text-outline">history</span> Koramangala</button><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container hover:text-secondary text-xs font-medium text-on-surface transition-colors" onclick="selectQuickSearch('HSR Layout')" type="button"><span class="material-symbols-outlined text-[15px] text-outline">history</span> HSR Layout</button><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container hover:text-secondary text-xs font-medium text-on-surface transition-colors" onclick="selectQuickSearch('Girls PG Near Christ')" type="button"><span class="material-symbols-outlined text-[15px] text-secondary">trending_up</span> Girls PG</button><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container hover:text-secondary text-xs font-medium text-on-surface transition-colors" onclick="selectQuickSearch('Boys PG Tavarekere')" type="button"><span class="material-symbols-outlined text-[15px] text-secondary">trending_up</span> Boys PG</button><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-secondary-container hover:text-secondary text-xs font-medium text-on-surface transition-colors" onclick="selectQuickSearch('Indiranagar 1BHK')" type="button"><span class="material-symbols-outlined text-[15px] text-outline">history</span> Indiranagar 1BHK</button></div></div><div><span class="text-[11px] font-bold text-outline uppercase tracking-wider block mb-3">Popular Locality Hubs</span><div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"><div class="p-3 rounded-xl border border-outline-variant/60 hover:border-secondary hover:bg-surface transition-all cursor-pointer flex items-center justify-between" onclick="selectQuickSearch('Koramangala')"><div class="min-w-0"><p class="text-xs font-bold text-on-surface truncate">Koramangala</p><p class="text-[10px] text-on-surface-variant">142 Stays</p></div><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></div><div class="p-3 rounded-xl border border-outline-variant/60 hover:border-secondary hover:bg-surface transition-all cursor-pointer flex items-center justify-between" onclick="selectQuickSearch('HSR Layout')"><div class="min-w-0"><p class="text-xs font-bold text-on-surface truncate">HSR Layout</p><p class="text-[10px] text-on-surface-variant">98 Stays</p></div><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></div><div class="p-3 rounded-xl border border-outline-variant/60 hover:border-secondary hover:bg-surface transition-all cursor-pointer flex items-center justify-between" onclick="selectQuickSearch('Indiranagar')"><div class="min-w-0"><p class="text-xs font-bold text-on-surface truncate">Indiranagar</p><p class="text-[10px] text-on-surface-variant">76 Stays</p></div><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></div><div class="p-3 rounded-xl border border-outline-variant/60 hover:border-secondary hover:bg-surface transition-all cursor-pointer flex items-center justify-between" onclick="selectQuickSearch('Whitefield')"><div class="min-w-0"><p class="text-xs font-bold text-on-surface truncate">Whitefield</p><p class="text-[10px] text-on-surface-variant">115 Stays</p></div><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></div><div class="p-3 rounded-xl border border-outline-variant/60 hover:border-secondary hover:bg-surface transition-all cursor-pointer flex items-center justify-between" onclick="selectQuickSearch('Electronic City')"><div class="min-w-0"><p class="text-xs font-bold text-on-surface truncate">Electronic City</p><p class="text-[10px] text-on-surface-variant">84 Stays</p></div><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></div><div class="p-3 rounded-xl border border-outline-variant/60 hover:border-secondary hover:bg-surface transition-all cursor-pointer flex items-center justify-between" onclick="selectQuickSearch('BTM Layout')"><div class="min-w-0"><p class="text-xs font-bold text-on-surface truncate">BTM Layout</p><p class="text-[10px] text-on-surface-variant">62 Stays</p></div><span class="material-symbols-outlined text-[16px] text-secondary">chevron_right</span></div></div></div><div class="pt-4 border-t border-surface-container flex items-center justify-between"><button class="w-full py-3 rounded-xl bg-primary text-white font-label-md text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors shadow-md" onclick="executeModalSearch(document.getElementById('modal-search-input').value)" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="">Search Stays</span></button></div></div></div></div><main class="flex-1 flex flex-col w-full bg-surface">
+<!-- Hero Section with Integrated Responsive Search Bar -->
+<section class="relative pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-outline-variant/30 overflow-hidden"><div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&amp;fit=crop&amp;w=2000&amp;q=80');"></div><div class="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-surface/95 backdrop-blur-xs"></div><div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"><div class="text-center max-w-3xl mx-auto space-y-3"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary text-xs font-semibold shadow-xs backdrop-blur-md"><span class="material-symbols-outlined text-[16px]">verified</span><span class="">10,000+ Verified PGs in Bengaluru, Delhi, Pune &amp; Hyderabad</span></div><h1 class="font-headline-xl text-2xl sm:text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight leading-tight px-1">Find a place that <span class="text-secondary relative underline decoration-secondary-container decoration-wavy decoration-2">feels like home.</span></h1><p class="font-body-md text-sm sm:text-base text-on-surface-variant max-w-2xl mx-auto font-medium">Connect directly with verified hostel &amp; PG landlords. Zero Brokerage • Direct Owner Connect • Instant Visit Scheduling.</p></div><div class="max-w-5xl mx-auto mt-4" id="search-console"><div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-full p-2.5 sm:p-2 sm:pl-5 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-outline-variant/50"><form class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 md:gap-2" onsubmit="event.preventDefault(); applySearch();"><div class="flex-1 flex items-center gap-2.5 px-3 py-2 md:py-0 border-b md:border-b-0 md:border-r border-surface-container-high"><span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0">location_on</span><div class="flex-1 min-w-0"><label class="block text-[10px] font-bold uppercase tracking-wider text-outline leading-tight">City or Locality</label><input class="w-full bg-transparent border-0 p-0 text-sm font-semibold text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none" id="location-input" placeholder="e.g. Koramangala, Bengaluru" type="text" value="Koramangala, Bengaluru"></div><button aria-label="Auto detect location" class="text-outline hover:text-secondary p-1" title="Current location" type="button"><span class="material-symbols-outlined text-[18px]">my_location</span></button></div><div class="flex-1 flex items-center gap-2 px-3 py-2 md:py-0 border-b md:border-b-0 md:border-r border-surface-container-high"><span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0">meeting_room</span><div class="flex-1 min-w-0"><label class="block text-[10px] font-bold uppercase tracking-wider text-outline leading-tight">Space Type</label><select class="w-full bg-transparent border-0 p-0 text-sm font-semibold text-on-surface focus:ring-0 focus:outline-none cursor-pointer" id="space-type-select"><option selected="" value="all">All Room Types</option><option value="boys">Boys PG / Hostel</option><option value="girls">Girls PG / Hostel</option><option value="coliving">Unisex Co-Living</option><option value="flat">1BHK / 2BHK Flat</option><option value="private">Private Studio Room</option></select></div></div><div class="flex-1 flex items-center gap-2 px-3 py-2 md:py-0"><span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0">payments</span><div class="flex-1 min-w-0"><label class="block text-[10px] font-bold uppercase tracking-wider text-outline leading-tight">Max Budget</label><select class="w-full bg-transparent border-0 p-0 text-sm font-semibold text-on-surface focus:ring-0 focus:outline-none cursor-pointer" id="budget-select"><option value="any">Any Budget</option><option value="under8k">&lt; ₹8,000 / month</option><option selected="" value="8k-15k">₹8,000 - ₹15,000 / mo</option><option value="above15k">₹15,000+ / month</option></select></div></div><button class="h-11 sm:h-12 px-6 sm:px-7 rounded-xl md:rounded-full bg-primary text-white font-label-md text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-[0.98] transition-all shadow-md flex-shrink-0" type="submit"><span class="material-symbols-outlined text-[20px]">search</span><span class="">Search Stays</span></button></form></div><div class="mt-3 flex items-center justify-between flex-wrap gap-2 px-2"><div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 text-xs"><span class="text-[11px] font-bold text-outline uppercase tracking-wider mr-1">Popular:</span><button class="filter-pill px-3 py-1 rounded-full bg-primary text-white font-medium shadow-xs transition-colors" data-filter="all">All</button><button class="filter-pill px-3 py-1 rounded-full bg-white border border-outline-variant/60 text-on-surface hover:border-secondary transition-colors" data-filter="girls">Girls PG</button><button class="filter-pill px-3 py-1 rounded-full bg-white border border-outline-variant/60 text-on-surface hover:border-secondary transition-colors" data-filter="boys">Boys PG</button><button class="filter-pill px-3 py-1 rounded-full bg-white border border-outline-variant/60 text-on-surface hover:border-secondary transition-colors" data-filter="coliving">Co-Living</button><button class="filter-pill px-3 py-1 rounded-full bg-white border border-outline-variant/60 text-on-surface hover:border-secondary transition-colors" data-filter="flat">1 BHK Direct</button><button class="filter-pill px-3 py-1 rounded-full bg-white border border-outline-variant/60 text-on-surface hover:border-secondary transition-colors" data-filter="zero-deposit">Zero Deposit</button></div><div class="text-xs text-on-surface-variant font-medium"><span class="text-secondary font-bold" id="result-count">340+</span> Verified Stays Nearby</div></div></div></div></section>
+<!-- Quick Category Grid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 z-10 w-full">
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+<a class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all group" href="#featured-listings">
+<div class="w-12 h-12 rounded-xl bg-teal-50 text-secondary flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-on-surface">Student Hostels</h2>
+<p class="text-[11px] text-on-surface-variant">Near Top Colleges</p>
+</div>
+</a>
+<a class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all group" href="#featured-listings">
+<div class="w-12 h-12 rounded-xl bg-teal-50 text-secondary flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">apartment</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-on-surface">Luxury Co-Living</h2>
+<p class="text-[11px] text-on-surface-variant">High-Speed WiFi &amp; Gym</p>
+</div>
+</a>
+<a class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all group" href="#featured-listings">
+<div class="w-12 h-12 rounded-xl bg-teal-50 text-secondary flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">bed</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-on-surface">Single Rooms</h2>
+<p class="text-[11px] text-on-surface-variant">Privacy &amp; Peace</p>
+</div>
+</a>
+<a class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md hover:border-secondary/50 transition-all group" href="#featured-listings">
+<div class="w-12 h-12 rounded-xl bg-teal-50 text-secondary flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">home_work</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-on-surface">Flats &amp; Shares</h2>
+<p class="text-[11px] text-on-surface-variant">0% Brokerage</p>
+</div>
+</a>
+</div>
+</section>
+<!-- Curated Top Localities & Neighborhoods Carousel (Clean Replacement for Main Map) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full" id="top-neighborhoods">
+<div class="flex items-center justify-between mb-5">
+<div>
+<div class="flex items-center gap-1.5 text-secondary text-xs font-bold uppercase tracking-wider"><span class="inline-flex items-center justify-center w-4 h-4 mr-0.5 flex-shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 92 130" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 0C20.596 0 0 20.596 0 46C0 80.5 46 130 46 130C46 130 92 80.5 92 46C92 20.596 71.404 0 46 0Z" fill="#EA4335"></path><path d="M46 0C20.596 0 0 20.596 0 46C0 60.55 5.865 74.348 15.686 86.44L46 59.8V0Z" fill="#4285F4"></path><path d="M46 59.8L76.314 86.44C86.135 74.348 92 60.55 92 46C92 20.596 71.404 0 46 0V59.8Z" fill="#FBBC04"></path><path d="M15.686 86.44C24.16 96.88 34.684 112.58 46 130C57.316 112.58 67.84 96.88 76.314 86.44L46 59.8L15.686 86.44Z" fill="#34A853"></path><circle cx="46" cy="46" r="20" fill="white"></circle></svg></span><span class="text-[#1a73e8]">Google Maps Verified Localities</span></div>
+<h2 class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface mt-0.5">Top Localities in Bengaluru</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant">Explore hubs close to IT Parks, Christ University, and Metro Lines</p>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<button aria-label="Previous locality" class="w-9 h-9 rounded-full border border-outline-variant/60 flex items-center justify-center hover:bg-white text-on-surface transition-colors" onclick="document.getElementById('neighborhood-slider').scrollBy({left: -260, behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button aria-label="Next locality" class="w-9 h-9 rounded-full border border-outline-variant/60 flex items-center justify-center hover:bg-white text-on-surface transition-colors" onclick="document.getElementById('neighborhood-slider').scrollBy({left: 260, behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Localities Cards -->
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-2" id="neighborhood-slider">
+<!-- Locality 1 -->
+<div class="flex-shrink-0 w-64 p-4 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-secondary-container text-secondary">Tech &amp; Cafe Hub</span>
+<span class="text-xs font-bold text-on-surface-variant">142 Stays</span>
+</div>
+<h3 class="text-base font-bold text-on-surface">Koramangala</h3>
+<p class="text-xs text-on-surface-variant mt-1">Starting from ₹8,500/mo</p>
+<div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between text-xs text-secondary font-semibold">
+<span class="">Explore Stays</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+<!-- Locality 2 -->
+<div class="flex-shrink-0 w-64 p-4 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Startups &amp; Co-work</span>
+<span class="text-xs font-bold text-on-surface-variant">98 Stays</span>
+</div>
+<h3 class="text-base font-bold text-on-surface">HSR Layout</h3>
+<p class="text-xs text-on-surface-variant mt-1">Starting from ₹9,000/mo</p>
+<div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between text-xs text-secondary font-semibold">
+<span class="">Explore Stays</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+<!-- Locality 3 -->
+<div class="flex-shrink-0 w-64 p-4 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">Metro Connected</span>
+<span class="text-xs font-bold text-on-surface-variant">76 Stays</span>
+</div>
+<h3 class="text-base font-bold text-on-surface">Indiranagar</h3>
+<p class="text-xs text-on-surface-variant mt-1">Starting from ₹12,000/mo</p>
+<div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between text-xs text-secondary font-semibold">
+<span class="">Explore Stays</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+<!-- Locality 4 -->
+<div class="flex-shrink-0 w-64 p-4 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Major IT Parks</span>
+<span class="text-xs font-bold text-on-surface-variant">115 Stays</span>
+</div>
+<h3 class="text-base font-bold text-on-surface">Whitefield</h3>
+<p class="text-xs text-on-surface-variant mt-1">Starting from ₹7,500/mo</p>
+<div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between text-xs text-secondary font-semibold">
+<span class="">Explore Stays</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+<!-- Locality 5 -->
+<div class="flex-shrink-0 w-64 p-4 rounded-2xl bg-white border border-outline-variant/50 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Tech Corridor</span>
+<span class="text-xs font-bold text-on-surface-variant">84 Stays</span>
+</div>
+<h3 class="text-base font-bold text-on-surface">Electronic City</h3>
+<p class="text-xs text-on-surface-variant mt-1">Starting from ₹6,500/mo</p>
+<div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between text-xs text-secondary font-semibold">
+<span class="">Explore Stays</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Verified Stays (Rich Realistic Listings Grid) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full" id="featured-listings">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+<div>
+<div class="inline-flex items-center gap-1 text-secondary text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="">Stayza Certified Stays</span>
+</div>
+<h2 class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface mt-0.5">Verified Student &amp; Professional Stays</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant">Inspected personally • Verified Food • Fast WiFi • Zero Brokerage</p>
+</div>
+<!-- Filter Sorter -->
+<div class="flex items-center gap-2 self-start sm:self-auto">
+<span class="text-xs font-medium text-outline">Sort by:</span>
+<select class="text-xs font-semibold bg-white border border-outline-variant/60 rounded-lg py-1.5 px-2.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary">
+<option>Recommended for You</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Highest Rated (4.5+)</option>
+<option>Distance: Nearest First</option>
+</select>
+</div>
+</div>
+<!-- Listings Grid (Responsive: 1 col on mobile, 2 col on md/lg, 3 on xl) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: Stanza Living Boston House -->
+<article class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[16/10] bg-surface-container overflow-hidden">
+<img alt="Stanza Living - Boston House Twin Sharing Room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXzrgMB0_hFwr1a_r8Qalq3j0icP-X0QyrupJF5dWRbsIxj9f7hgLQDLdDZLDWYK_cCjfNyCRBIrDF5zrh7CXg_Khr_l-9Fokgazf0tM_C2fqHgaBjTZswzU8a8N9XhpJcsZ7NVTLmHLRgJVocF_x2rULxTgkm0uIKNb09hAX_WLZkQ1oC6eQ2oiWoDGRf5-PPchFKq5Bgb-DKKXzwzimujvXanhnWFd5fPw2c7jA">
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">female</span> Girls PG
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold shadow-sm">
+              Zero Deposit
+            </span>
+</div>
+<button aria-label="Save listing" class="heart-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-on-surface flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px] text-error" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-xs text-white flex items-center gap-1 text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="">4.8</span>
+<span class="text-white/70 font-normal">(124)</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-base font-bold text-on-surface line-clamp-1">Stanza Living - Boston House</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1"><span class="inline-flex items-center justify-center w-4 h-4 mr-0.5 flex-shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 92 130" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 0C20.596 0 0 20.596 0 46C0 80.5 46 130 46 130C46 130 92 80.5 92 46C92 20.596 71.404 0 46 0Z" fill="#EA4335"></path><path d="M46 0C20.596 0 0 20.596 0 46C0 60.55 5.865 74.348 15.686 86.44L46 59.8V0Z" fill="#4285F4"></path><path d="M46 59.8L76.314 86.44C86.135 74.348 92 60.55 92 46C92 20.596 71.404 0 46 0V59.8Z" fill="#FBBC04"></path><path d="M15.686 86.44C24.16 96.88 34.684 112.58 46 130C57.316 112.58 67.84 96.88 76.314 86.44L46 59.8L15.686 86.44Z" fill="#34A853"></path><circle cx="46" cy="46" r="20" fill="white"></circle></svg></span><span class="text-[#1a73e8] font-medium hover:underline cursor-pointer">4th Block Koramangala</span><span class="text-outline">•</span><span class="">2.4 km away</span></p>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="font-price-display text-lg font-extrabold text-on-surface">₹11,500</span>
+<span class="block text-[10px] text-on-surface-variant -mt-0.5">/month</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant font-medium mt-2 bg-surface-container/60 p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-secondary">directions_walk</span>
+<span class="">300m to Metro &amp; Nexus Mall • Christ University 1.8km</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">wifi</span> High-Speed WiFi
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">restaurant</span> 3 Times Meal
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">ac_unit</span> Central AC
+              </span>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-container flex items-center justify-between gap-2">
+<span class="text-[11px] text-secondary font-semibold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              Owner responds &lt;10m
+            </span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 text-xs font-semibold text-on-surface hover:bg-surface transition-colors" type="button">Details</button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-white text-xs font-semibold hover:bg-teal-700 transition-colors shadow-xs" type="button">Connect</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: Aura Premium Co-Living & PG -->
+<article class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[16/10] bg-surface-container overflow-hidden">
+<img alt="Aura Premium Co-Living Lounge and Rooms" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdP4BvRvSoh9j9YgQxJe8UE40tOnaAAuiVfsYnk9_le5ZmXotRy5PzgS7C1WBCgeE5HZW-7YeuXTp2DsbDeVBsoOBkZAOX44k_tDg3xRdQkx1Q0Pm2e8ft3zWXI2qcCVaT0jWwCOd8xUG_9TAZPStQ6K8HmM8zzFI-sHUKWSY4F08kk48zw7lfCXfrSw6A3cnVWRDltXQ4rIBujRzDFucryfB7Cl9IPw_fvcKtIrM">
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">groups</span> Unisex Co-Living
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary text-[11px] font-bold shadow-sm">
+              0% Brokerage
+            </span>
+</div>
+<button aria-label="Save listing" class="heart-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-on-surface flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-xs text-white flex items-center gap-1 text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="">4.9</span>
+<span class="text-white/70 font-normal">(98)</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-base font-bold text-on-surface line-clamp-1">Aura Premium Co-Living &amp; PG</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1"><span class="inline-flex items-center justify-center w-4 h-4 mr-0.5 flex-shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 92 130" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 0C20.596 0 0 20.596 0 46C0 80.5 46 130 46 130C46 130 92 80.5 92 46C92 20.596 71.404 0 46 0Z" fill="#EA4335"></path><path d="M46 0C20.596 0 0 20.596 0 46C0 60.55 5.865 74.348 15.686 86.44L46 59.8V0Z" fill="#4285F4"></path><path d="M46 59.8L76.314 86.44C86.135 74.348 92 60.55 92 46C92 20.596 71.404 0 46 0V59.8Z" fill="#FBBC04"></path><path d="M15.686 86.44C24.16 96.88 34.684 112.58 46 130C57.316 112.58 67.84 96.88 76.314 86.44L46 59.8L15.686 86.44Z" fill="#34A853"></path><circle cx="46" cy="46" r="20" fill="white"></circle></svg></span><span class="text-[#1a73e8] font-medium hover:underline cursor-pointer">Sector 4, HSR Layout</span><span class="text-outline">•</span><span class="">3.8 km away</span></p>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="font-price-display text-lg font-extrabold text-on-surface">₹14,200</span>
+<span class="block text-[10px] text-on-surface-variant -mt-0.5">/month</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant font-medium mt-2 bg-surface-container/60 p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-secondary">directions_walk</span>
+<span class="">400m from Metro • 5 mins to IT Tech Parks</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">fitness_center</span> In-house Gym
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">sports_esports</span> PS5 Lounge
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">cleaning_services</span> Daily Cleaning
+              </span>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-container flex items-center justify-between gap-2">
+<span class="text-[11px] text-amber-700 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+              Only 2 private beds left
+            </span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 text-xs font-semibold text-on-surface hover:bg-surface transition-colors" type="button">Details</button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-white text-xs font-semibold hover:bg-teal-700 transition-colors shadow-xs" type="button">Connect</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Greenview Executive Boys Hostel -->
+<article class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[16/10] bg-surface-container overflow-hidden">
+<img alt="Greenview Executive Boys Hostel Single and Twin Sharing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAh2Mk60x-oG6wAUW8c8tix4qUdga-xuKFOweubAjbGY2Oc4RV-RZgThTPMtgggDI6HW3cGsLRk6okMiAjbL3AKURU3QSdnhZffcQ8oo3cEHEGQzKT5_pbL2GUdVH4-uSczQY0qCdc6GFLuSL0-zcKZcTtA2q_7IKrAWDKM0jKc_eC7SZK-2ynC3P5rI_LUw4InPrlfvoTZ3qN0RMco9v96AyNWLy0dhXpgJjfzLQ">
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-blue-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">male</span> Boys Hostel
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary text-[11px] font-bold shadow-sm">
+              Verified Food
+            </span>
+</div>
+<button aria-label="Save listing" class="heart-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-on-surface flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-xs text-white flex items-center gap-1 text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="">4.7</span>
+<span class="text-white/70 font-normal">(63)</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-base font-bold text-on-surface line-clamp-1">Greenview Executive Boys Hostel</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1"><span class="inline-flex items-center justify-center w-4 h-4 mr-0.5 flex-shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 92 130" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 0C20.596 0 0 20.596 0 46C0 80.5 46 130 46 130C46 130 92 80.5 92 46C92 20.596 71.404 0 46 0Z" fill="#EA4335"></path><path d="M46 0C20.596 0 0 20.596 0 46C0 60.55 5.865 74.348 15.686 86.44L46 59.8V0Z" fill="#4285F4"></path><path d="M46 59.8L76.314 86.44C86.135 74.348 92 60.55 92 46C92 20.596 71.404 0 46 0V59.8Z" fill="#FBBC04"></path><path d="M15.686 86.44C24.16 96.88 34.684 112.58 46 130C57.316 112.58 67.84 96.88 76.314 86.44L46 59.8L15.686 86.44Z" fill="#34A853"></path><circle cx="46" cy="46" r="20" fill="white"></circle></svg></span><span class="text-[#1a73e8] font-medium hover:underline cursor-pointer">Tavarekere Main Rd, BTM 1st Stage</span><span class="text-outline">•</span><span class="">1.2 km away</span></p>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="font-price-display text-lg font-extrabold text-on-surface">₹7,800</span>
+<span class="block text-[10px] text-on-surface-variant -mt-0.5">/month</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant font-medium mt-2 bg-surface-container/60 p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-secondary">school</span>
+<span class="">Walking distance to Christ Main Gate &amp; Silk Board</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">power</span> Power Backup
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">local_laundry_service</span> Washing Machine
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">security</span> Biometric Access
+              </span>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-container flex items-center justify-between gap-2">
+<span class="text-[11px] text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              Physically Inspected
+            </span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 text-xs font-semibold text-on-surface hover:bg-surface transition-colors" type="button">Details</button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-white text-xs font-semibold hover:bg-teal-700 transition-colors shadow-xs" type="button">Connect</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4: Sai Residency 1BHK Flat Direct Owner -->
+<article class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col group lg:col-span-1">
+<div class="relative w-full aspect-[16/10] bg-surface-container overflow-hidden">
+<img alt="Sai Residency 1BHK Semi-Furnished Flat Living Room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1EMsNeSElsxBFM_FhUE20vYmj_kt4vU3g-DDvoYC1zp7mVnf_2cLj8CRahm5OsfV_zLDqFnOaedI0D7RXLz9vTmOl7DOrQL2q_GHwVvOdX7B5B6PvWVZ_Vc5mOKhAbmhgNhN2bRldYLtC1Khp7BvBC3JTEda2K2SKInbbedZbROHyIuabykvfOc97FSgOakxd0oZcFJciNqrrXIft-k06b8xM9B2yDxQSsJgp_VQ">
+<div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">person_pin</span> Direct Landlord
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold shadow-sm">
+              Zero Brokerage
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-[#1a73e8] border border-[#1a73e8]/30 text-[11px] font-semibold flex items-center gap-1 shadow-sm"><svg class="w-3 h-3 flex-shrink-0" viewBox="0 0 92 130" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 0C20.596 0 0 20.596 0 46C0 80.5 46 130 46 130C46 130 92 80.5 92 46C92 20.596 71.404 0 46 0Z" fill="#EA4335"></path><path d="M46 0C20.596 0 0 20.596 0 46C0 60.55 5.865 74.348 15.686 86.44L46 59.8V0Z" fill="#4285F4"></path><path d="M46 59.8L76.314 86.44C86.135 74.348 92 60.55 92 46C92 20.596 71.404 0 46 0V59.8Z" fill="#FBBC04"></path><path d="M15.686 86.44C24.16 96.88 34.684 112.58 46 130C57.316 112.58 67.84 96.88 76.314 86.44L46 59.8L15.686 86.44Z" fill="#34A853"></path><circle cx="46" cy="46" r="20" fill="white"></circle></svg>Map View</span></div>
+<button aria-label="Save listing" class="heart-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs text-on-surface flex items-center justify-center shadow-sm hover:scale-110 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-xs text-white flex items-center gap-1 text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px] text-amber-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="">4.9</span>
+<span class="text-white/70 font-normal">(42)</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-headline-sm text-base font-bold text-on-surface line-clamp-1">Sai Residency 1BHK Flat</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-1"><span class="inline-flex items-center justify-center w-4 h-4 mr-0.5 flex-shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 92 130" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 0C20.596 0 0 20.596 0 46C0 80.5 46 130 46 130C46 130 92 80.5 92 46C92 20.596 71.404 0 46 0Z" fill="#EA4335"></path><path d="M46 0C20.596 0 0 20.596 0 46C0 60.55 5.865 74.348 15.686 86.44L46 59.8V0Z" fill="#4285F4"></path><path d="M46 59.8L76.314 86.44C86.135 74.348 92 60.55 92 46C92 20.596 71.404 0 46 0V59.8Z" fill="#FBBC04"></path><path d="M15.686 86.44C24.16 96.88 34.684 112.58 46 130C57.316 112.58 67.84 96.88 76.314 86.44L46 59.8L15.686 86.44Z" fill="#34A853"></path><circle cx="46" cy="46" r="20" fill="white"></circle></svg></span><span class="text-[#1a73e8] font-medium hover:underline cursor-pointer">Indiranagar 100ft Rd</span><span class="text-outline">•</span><span class="">3.2 km away</span></p>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="font-price-display text-lg font-extrabold text-on-surface">₹18,500</span>
+<span class="block text-[10px] text-on-surface-variant -mt-0.5">/month</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant font-medium mt-2 bg-surface-container/60 p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[14px] text-secondary">badge</span>
+<span class="">Owner: Suresh M. • Direct verified rental deed</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">balcony</span> Large Balcony
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">chair</span> Semi-Furnished
+              </span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-[11px] font-medium text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">shield</span> Gated Security
+              </span>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-container flex items-center justify-between gap-2">
+<span class="text-[11px] text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              Ownership Documents Verified
+            </span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 text-xs font-semibold text-on-surface hover:bg-surface transition-colors" type="button">Details</button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-white text-xs font-semibold hover:bg-teal-700 transition-colors shadow-xs" type="button">Contact</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- View All Button -->
+<div class="mt-8 text-center">
+<button class="px-6 py-2.5 rounded-xl border border-secondary text-secondary hover:bg-secondary hover:text-white font-label-md text-sm font-semibold transition-colors inline-flex items-center gap-2" type="button">
+<span class="">Load 45 More Stays in Bengaluru</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Dedicated About Us & How It Works Section (Platform Mission) -->
+<section class="bg-white py-14 border-y border-outline-variant/40" id="how-it-works">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<div class="text-center max-w-3xl mx-auto space-y-2">
+<span class="text-secondary text-xs font-bold uppercase tracking-wider">About Stayza</span>
+<h2 class="font-headline-lg text-2xl sm:text-3xl font-extrabold text-on-surface">The Hassle-Free Stay Discovery Platform</h2>
+<p class="font-body-md text-sm sm:text-base text-on-surface-variant">
+          Built specifically for students relocating for college and working professionals stepping into new cities. No fake brokers. No hidden commissions.
+        </p>
+</div>
+<!-- 3 Pillars of Trust Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Pillar 1 -->
+<div class="p-6 rounded-2xl bg-surface border border-outline-variant/40 space-y-3 hover:border-secondary/40 transition-colors">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">money_off</span>
+</div>
+<h3 class="font-headline-sm text-lg font-bold text-on-surface">Direct Owner &amp; 0% Brokerage</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            Every listing connects you directly with the property owner or official hostel warden. Keep your hard-earned security deposit intact.
+          </p>
+</div>
+<!-- Pillar 2 -->
+<div class="p-6 rounded-2xl bg-surface border border-outline-variant/40 space-y-3 hover:border-secondary/40 transition-colors">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">verified_user</span>
+</div>
+<h3 class="font-headline-sm text-lg font-bold text-on-surface">100% Physically Audited Stays</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            Our local ground team verifies room conditions, food hygiene, high-speed WiFi tests, and 24/7 CCTV surveillance before listing.
+          </p>
+</div>
+<!-- Pillar 3 -->
+<div class="p-6 rounded-2xl bg-surface border border-outline-variant/40 space-y-3 hover:border-secondary/40 transition-colors">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">schedule</span>
+</div>
+<h3 class="font-headline-sm text-lg font-bold text-on-surface">Instant Video or Physical Visits</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            Lock in a slot for an in-person walk-through or request a live video call with the warden right from your phone before traveling.
+          </p>
+</div>
+</div>
+<!-- Tenant Safety Assurance Banner -->
+<div class="p-6 rounded-2xl bg-gradient-to-r from-teal-900 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+<div class="space-y-1 text-center md:text-left">
+<h4 class="font-headline-sm text-lg font-bold">Student First: Deposit Protection Guarantee</h4>
+<p class="text-xs sm:text-sm text-teal-100 max-w-xl">
+            Stayza ensures your move-in deposit is tracked via standardized digital agreements, safeguarding you against unfair deductions upon checkout.
+          </p>
+</div>
+<a class="px-5 py-2.5 rounded-xl bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm hover:bg-teal-300 transition-colors flex-shrink-0" href="#support-section">
+          Learn About Safety Guidelines
+        </a>
+</div>
+</div>
+</section>
+<!-- Dedicated Owner Experience Portal Card (Role Switch Entry) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full" id="owner-portal">
+<div class="rounded-3xl bg-slate-950 text-white p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+<!-- Glow background -->
+<div class="absolute -right-20 -top-20 w-80 h-80 bg-teal-600/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8 space-y-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold tracking-wide uppercase">
+<span class="material-symbols-outlined text-[16px]">domain</span> Dedicated Landlord Portal
+          </div>
+<h2 class="font-headline-lg text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Are you a PG, Hostel, or Apartment Owner?
+          </h2>
+<p class="text-sm sm:text-base text-slate-300 max-w-2xl">
+            Fill your vacant beds in record time. Over 50,000 students and young professionals browse Stayza monthly. Zero listing commissions, direct tenant calls, and automated rent collection.
+          </p>
+<div class="flex flex-wrap gap-4 pt-2 text-xs text-slate-300">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-teal-400 text-[16px]">check_circle</span> 100% Free Listing</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-teal-400 text-[16px]">check_circle</span> Direct Tenant KYC</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-teal-400 text-[16px]">check_circle</span> Digital Agreement Templates</span>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+<button class="px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-label-md text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-colors" onclick="alert('Redirecting to Stayza Owner Portal &amp; Property Listing Dashboard...')" type="button">
+<span class="material-symbols-outlined text-[20px]">add_business</span>
+<span class="">Switch to Owner Portal</span>
+</button>
+<button class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-label-md text-xs sm:text-sm font-medium transition-colors" onclick="alert('Connecting you with Landlord Onboarding Specialist.')" type="button">
+            Talk to Property Manager
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Help & Support Bar -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full" id="support-section">
+<div class="p-6 rounded-2xl bg-surface-container border border-outline-variant/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 text-center sm:text-left">
+<div class="w-12 h-12 rounded-xl bg-white text-secondary flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-sm sm:text-base font-bold text-on-surface">Need Help Finding a Room Near Your College?</h3>
+<p class="text-xs text-on-surface-variant">Our Bengaluru &amp; Delhi student concierges help you find the right place in 24 hours.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<a class="px-4 py-2 rounded-xl bg-white border border-outline-variant/80 text-xs font-semibold text-on-surface hover:bg-surface transition-colors flex items-center gap-1.5" href="tel:+918000000000">
+<span class="material-symbols-outlined text-[16px] text-secondary">call</span> Call Concierge
+        </a>
+<a class="px-4 py-2 rounded-xl bg-secondary text-white text-xs font-semibold hover:bg-teal-700 transition-colors flex items-center gap-1.5 shadow-xs" href="https://wa.me" target="_blank">
+<span class="material-symbols-outlined text-[16px]">forum</span> WhatsApp Us
+        </a>
+</div>
+</div>
+</section>
+</main><!-- Comprehensive Production Multi-Column Footer --><footer class="bg-slate-950 text-slate-300 border-t border-slate-800 pt-12 pb-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8"><div class="lg:col-span-4 space-y-5"><a href="#" aria-label="Stayza Home" class="inline-block"><img alt="Stayza Official Logo" class="h-10 w-auto object-contain brightness-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtlwFFNCDfqLzRgQuap8Drzf5BY4IXgPj6pLyGKOds6cO0Q7btVpEpc1ulp53Goyv-RJJX42QccKm8FjMBx5rqTvgkCs1bsdGjOpqqlT6fodu1ePrEhwi4vIc6FxjnAnGWOdvjDI1BZ_iMqQe6blXp68eHWaYvaS1-tj31M3fsXdRIqipoZ2O5vf5hLyAAnYbkv0tLpvbWWBQE9pBc1_lbJVUFB-obTJBblocVrP1fTvzLdp_S75IT"></a><p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed"><span class="text-white font-semibold">Find. Connect. Stay.</span> Zero Brokerage direct stay discovery platform connecting students and young professionals with verified hostels, PGs, and shared apartments across India.</p><div class="flex items-center gap-2.5 text-slate-400"><a aria-label="Instagram" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 hover:border-teal-400 hover:text-teal-400 flex items-center justify-center transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a><a aria-label="LinkedIn" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 hover:border-teal-400 hover:text-teal-400 flex items-center justify-center transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">work</span></a><a aria-label="Twitter / X" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 hover:border-teal-400 hover:text-teal-400 flex items-center justify-center transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">share</span></a><a aria-label="YouTube" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 hover:border-teal-400 hover:text-teal-400 flex items-center justify-center transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">smart_display</span></a></div><div class="pt-2 border-t border-slate-900"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Download Stayza App</p><div class="flex items-center gap-2.5 flex-wrap"><a class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors text-white" href="#"><span class="material-symbols-outlined text-[20px] text-teal-400">phone_iphone</span><div class="text-left"><p class="text-[9px] text-slate-400 uppercase leading-none">Download on</p><p class="text-xs font-semibold leading-tight">App Store</p></div></a><a class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors text-white" href="#"><span class="material-symbols-outlined text-[20px] text-teal-400">shop</span><div class="text-left"><p class="text-[9px] text-slate-400 uppercase leading-none">Get it on</p><p class="text-xs font-semibold leading-tight">Google Play</p></div></a></div></div></div><div class="lg:col-span-2 space-y-3"><h4 class="text-xs font-bold uppercase tracking-wider text-white">Popular Cities</h4><ul class="space-y-2 text-xs"><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Bengaluru (140+ Stays)</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Pune &amp; Viman Nagar</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Delhi NCR (South Campus)</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Hyderabad (Hitec City)</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Mumbai &amp; Navi Mumbai</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Kota Coaching Hub</a></li></ul></div><div class="lg:col-span-2 space-y-3"><h4 class="text-xs font-bold uppercase tracking-wider text-white">For Tenants &amp; Students</h4><ul class="space-y-2 text-xs"><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Student Hostels</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Co-Living Spaces</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Flatmates &amp; Shares</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Deposit Protection</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Safety &amp; Verification</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Roommate Finder</a></li></ul></div><div class="lg:col-span-2 space-y-3"><h4 class="text-xs font-bold uppercase tracking-wider text-white">Owners &amp; Wardens</h4><ul class="space-y-2 text-xs"><li class=""><a class="text-teal-400 font-semibold hover:underline" href="#owner-portal">List Property (Free)</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#owner-portal">Owner Dashboard Portal</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Landlord Guidelines</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Rental Yield Calculator</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">KYC &amp; Digital Leases</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Dedicated RM Support</a></li></ul></div><div class="lg:col-span-2 space-y-3"><h4 class="text-xs font-bold uppercase tracking-wider text-white">Company &amp; Trust</h4><ul class="space-y-2 text-xs"><li class=""><a class="hover:text-teal-400 transition-colors" href="#how-it-works">About Us</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#how-it-works">How It Works</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Careers at Stayza</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Press &amp; Media</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#">Trust &amp; Auditing Policy</a></li><li class=""><a class="hover:text-teal-400 transition-colors" href="#support-section">FAQs &amp; Concierge</a></li></ul></div></div><div class="pt-8 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500"><div class="flex items-center gap-2"><p class="">© 2025 Stayza Technologies Pvt Ltd. All rights reserved.</p><span class="hidden sm:inline text-slate-700">•</span><span class="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-400"><span class="material-symbols-outlined text-[13px] text-teal-400">favorite</span> Made for Indian students &amp; professionals</span></div><div class="flex flex-wrap items-center gap-3 sm:gap-4"><a class="hover:text-slate-400 transition-colors" href="#">Privacy Policy</a><span class="">•</span><a class="hover:text-slate-400 transition-colors" href="#">Terms of Service</a><span class="">•</span><a class="hover:text-slate-400 transition-colors" href="#">Cookie Policy</a><span class="">•</span><a class="hover:text-slate-400 transition-colors" href="#">RERA &amp; Compliance</a><span class="">•</span><a class="hover:text-slate-400 transition-colors" href="#">Sitemap</a></div></div></div></footer><!-- Mobile Bottom Quick Navigation --><nav class="sm:hidden fixed bottom-0 w-full z-40 bg-white/95 backdrop-blur-md border-t border-outline-variant/60 px-4 py-2 flex items-center justify-around text-[10px] font-semibold text-on-surface-variant"><a class="flex flex-col items-center gap-0.5 text-secondary" href="#"><span class="material-symbols-outlined text-[20px]">explore</span><span class="">Explore</span></a><a class="flex flex-col items-center gap-0.5 hover:text-on-surface" href="#search-console" onclick="event.preventDefault(); openSearchModal();"><span class="material-symbols-outlined text-[20px]">search</span><span class="">Search</span></a><a class="flex flex-col items-center gap-0.5 hover:text-on-surface relative" href="#featured-listings"><span class="material-symbols-outlined text-[20px]">favorite</span><span class="">Saved (4)</span></a><a class="flex flex-col items-center gap-0.5 hover:text-on-surface" href="#how-it-works"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="">Safety</span></a><a class="flex flex-col items-center gap-0.5 text-secondary" href="#owner-portal"><span class="material-symbols-outlined text-[20px]">real_estate_agent</span><span class="">Owners</span></a></nav><!-- Vanilla JS Micro-Interactivity Scripts --><script>
+  // Notification dropdown toggle
+  const notifBtn = document.getElementById('notification-btn');
+  const notifMenu = document.getElementById('notification-menu');
+  const notifBadge = document.getElementById('notif-badge');
+  const markReadBtn = document.getElementById('mark-all-read');
+
+  if (notifBtn && notifMenu) {
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifMenu.classList.toggle('hidden');
+      if (profileMenu) profileMenu.classList.add('hidden');
+    });
+  }
+
+  if (markReadBtn && notifBadge) {
+    markReadBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifBadge.classList.add('hidden');
+      markReadBtn.innerText = 'All Read';
+    });
+  }
+
+  // Profile dropdown toggle
+  const profileBtn = document.getElementById('profile-btn');
+  const profileMenu = document.getElementById('profile-menu');
+
+  if (profileBtn && profileMenu) {
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileMenu.classList.toggle('hidden');
+      if (notifMenu) notifMenu.classList.add('hidden');
+    });
+  }
+
+  // Mobile hamburger menu toggle
+  const mobileHamburgerBtn = document.getElementById('mobile-hamburger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+
+  if (mobileHamburgerBtn && mobileMenu) {
+    mobileHamburgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (hamburgerIcon) {
+        hamburgerIcon.innerText = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+      }
+    });
+  }
+
+  // Mobile quick search trigger scrolls to search console
+  const mobileSearchBtn = document.getElementById('mobile-search-btn');
+  if (mobileSearchBtn) {
+    mobileSearchBtn.addEventListener('click', () => {
+      const consoleEl = document.getElementById('search-console');
+      if (consoleEl) {
+        consoleEl.scrollIntoView({ behavior: 'smooth' });
+        const input = document.getElementById('location-input');
+        if (input) input.focus();
+      }
+    });
+  }
+
+  // Global click outside to close dropdowns
+  document.addEventListener('click', (e) => {
+    if (notifMenu && !notifMenu.contains(e.target) && e.target !== notifBtn) {
+      notifMenu.classList.add('hidden');
+    }
+    if (profileMenu && !profileMenu.contains(e.target) && e.target !== profileBtn) {
+      profileMenu.classList.add('hidden');
+    }
+  });
+
+  // Favorite / Bookmark heart toggle
+  document.querySelectorAll('.heart-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        if (icon.innerText === 'favorite_border') {
+          icon.innerText = 'favorite';
+          icon.classList.add('text-error');
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          icon.innerText = 'favorite_border';
+          icon.classList.remove('text-error');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      }
+    });
+  });
+
+  // Filter pills selection logic
+  document.querySelectorAll('.filter-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.remove('bg-primary', 'text-white');
+        p.classList.add('bg-white', 'text-on-surface', 'border', 'border-outline-variant/60');
+      });
+      pill.classList.remove('bg-white', 'text-on-surface', 'border', 'border-outline-variant/60');
+      pill.classList.add('bg-primary', 'text-white');
+
+      // Update mock results count
+      const resultSpan = document.getElementById('result-count');
+      const count = Math.floor(Math.random() * 80) + 120;
+      if (resultSpan) resultSpan.innerText = count + '+';
+    });
+  });
+
+  function applySearch() {
+    const loc = document.getElementById('location-input').value;
+    const resultSpan = document.getElementById('result-count');
+    if (resultSpan) resultSpan.innerText = '218+';
+    const listings = document.getElementById('featured-listings');
+    if (listings) listings.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+
+
+
+
+</body></html>
